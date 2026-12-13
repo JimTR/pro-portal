@@ -1,0 +1,137 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<theme name="MyBB Master Style" version="1400">
+	<templates>
+			<template name="pro_portal" version="1400"><![CDATA[<html>
+<head>
+<title>{$mybb->settings['bbname']}</title>
+{$headerinclude}
+<link rel="stylesheet" type="text/css" href="{$mybb->settings['bburl']}/portal/css/proportal-responsive.css" />
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" integrity="sha512-DTOQO9RWCH3ppGqcWaEA1BIZOC6xxalwEsw9c2QQeAIftl+Vegovlnee1c9QX4TctnWMn13TZye+giMm8e2LwA==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+</head>
+<body>
+{$header}
+{$newsticker}
+<div class="pp-layout">
+	<div class="pp-col pp-col-left" style="width:{$proportal->settings['leftcolwidth']}px; padding-right:{$proportal->settings['verticalspace']}px;">
+		{$leftblocks}
+	</div>
+	<div class="pp-col pp-col-center">
+		{$centerblocks}
+	</div>
+	<div class="pp-col pp-col-right" style="width:{$proportal->settings['rightcolwidth']}px; padding-left:{$proportal->settings['verticalspace']}px;">
+		{$rightblocks}
+	</div>
+</div>
+<div class="pp-footer-credit smalltext">Pro Portal 1.0 &copy; 2010 DragonFever | Updated {$portal_year} <a href="https://community.mybb.com/user-22201.html" target="_blank">Terzier</a></div>
+{$footer}
+</body>
+</html>]]></template>
+			<template name="pro_portal_announcement" version="1400"><![CDATA[<table cellspacing="{$theme['borderwidth']}" cellpadding="{$theme['tablespace']}" class="tborder">
+<tr>
+<td class="thead"><strong>{$icon} <a href="{$mybb->settings['bburl']}/{$announcement['threadlink']}">{$announcement['subject']}</a></strong></td>
+</tr>
+<tr>
+<td class="trow2" align="right" valign="middle">
+<span style="float: left;">{$avatar}</span>
+<span class="smalltext"><i class="fa-solid fa-user pp-fa"></i>{$lang->posted_by} {$profilelink} - {$anndate} {$anntime}<br /><i class="fa-solid fa-eye pp-fa"></i>{$views} &nbsp; <i class="fa-solid fa-comments pp-fa"></i>{$numcomments}</span>
+</td>
+</tr>
+<tr>
+<td class="trow1">
+<table border="0" cellpadding="{$theme['tablespace']}" width="100%">
+	<tr>
+		<td class="trow1" style="border: 0px;">
+			<p style="margin: -2px 0;">
+				{$message}
+			</p>
+			{$post['attachments']}
+		</td>
+	</tr>
+</table>
+</td>
+</tr>
+<tr>
+<td class="trow2" align="right" valign="middle">
+<span class="smalltext">
+<a href="{$mybb->settings['bburl']}/printthread.php?tid={$announcement['tid']}" title="{$lang->print_this_item}" style="margin-right:12px; text-decoration:none;"><i class="fa-solid fa-print"></i> {$lang->print_this_item}</a>
+<a href="{$mybb->settings['bburl']}/sendthread.php?tid={$announcement['tid']}" title="{$lang->send_to_friend}" style="text-decoration:none;"><i class="fa-solid fa-envelope"></i> {$lang->send_to_friend}</a>
+</span>
+</td>
+</tr>
+</table>
+<br />]]></template>
+			<template name="pro_portal_block" version="1400"><![CDATA[<div class="pp-block-wrap" style="padding-bottom:{$proportal->settings['horizontalspace']}px;">
+<table border="0" cellspacing="{$theme['borderwidth']}" cellpadding="{$theme['tablespace']}" class="tborder">
+<tr>
+<td class="thead"><div class="expcolimage"><img src="{$theme['imgdir']}/{$expcolimage}" id="block_{$result_blocks['id']}_img" class="expander" alt="{$expaltext}" title="{$expaltext}" /></div>
+<strong><i class="fa-solid fa-cube pp-fa" aria-hidden="true"></i> {$title}</strong></td>
+</tr>
+<tbody style="{$expdisplay}" id="block_{$result_blocks['id']}_e">
+<tr>
+<td class="trow1">
+{$content}
+</td>
+</tr>
+</tbody>
+</table>
+</div>]]></template>
+			<template name="pro_portal_left" version="1400"><![CDATA[<html>
+<head>
+<title>{$mybb->settings['bbname']}</title>
+{$headerinclude}
+<link rel="stylesheet" type="text/css" href="{$mybb->settings['bburl']}/portal/css/proportal-responsive.css" />
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" integrity="sha512-DTOQO9RWCH3ppGqcWaEA1BIZOC6xxalwEsw9c2QQeAIftl+Vegovlnee1c9QX4TctnWMn13TZye+giMm8e2LwA==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+</head>
+<body>
+{$header}
+{$newsticker}
+<div class="pp-layout">
+	<div class="pp-col pp-col-left" style="width:{$proportal->settings['leftcolwidth']}px; padding-right:{$proportal->settings['verticalspace']}px;">
+		{$leftblocks}
+	</div>
+	<div class="pp-col pp-col-center">
+		{$centerblocks}
+	</div>
+</div>
+<div class="pp-footer-credit smalltext">Pro Portal 1.0 &copy; 2010 DragonFever | Updated {$portal_year} <a href="https://community.mybb.com/user-22201.html" target="_blank">Terzier</a></div>
+{$footer}
+</body>
+</html>]]></template>
+			<template name="pro_portal_page" version="1400"><![CDATA[<div style="padding-bottom:{$proportal->settings['horizontalspace']}px;">
+<table border="0" cellspacing="{$theme['borderwidth']}" cellpadding="{$theme['tablespace']}" class="tborder">
+<tr>
+<td class="thead"><strong>{$title}</strong></td>
+</tr>
+<tbody>
+<tr>
+<td class="trow1">
+{$content}
+</td>
+</tr>
+</tbody>
+</table>
+</div>]]></template>
+			<template name="pro_portal_right" version="1400"><![CDATA[<html>
+<head>
+<title>{$mybb->settings['bbname']}</title>
+{$headerinclude}
+<link rel="stylesheet" type="text/css" href="{$mybb->settings['bburl']}/portal/css/proportal-responsive.css" />
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" integrity="sha512-DTOQO9RWCH3ppGqcWaEA1BIZOC6xxalwEsw9c2QQeAIftl+Vegovlnee1c9QX4TctnWMn13TZye+giMm8e2LwA==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+</head>
+<body>
+{$header}
+{$newsticker}
+<div class="pp-layout">
+	<div class="pp-col pp-col-center">
+		{$centerblocks}
+	</div>
+	<div class="pp-col pp-col-right" style="width:{$proportal->settings['rightcolwidth']}px; padding-left:{$proportal->settings['verticalspace']}px;">
+		{$rightblocks}
+	</div>
+</div>
+<div class="pp-footer-credit smalltext">Pro Portal 1.0 &copy; 2010 DragonFever | Updated {$portal_year} <a href="https://community.mybb.com/user-22201.html" target="_blank">Terzier</a></div>
+{$footer}
+</body>
+</html>]]></template>
+	</templates>
+</theme>
